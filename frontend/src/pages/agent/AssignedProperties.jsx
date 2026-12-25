@@ -15,7 +15,7 @@ import {
   sortAvailableThenReserved,
 } from '../../utils/agentHelpers';
 import '../../styles/layout.css';
-import '../../styles/agent.css';
+import '../../styles/agent/index.css';
 
 const ITEMS_PER_PAGE = 10;
 

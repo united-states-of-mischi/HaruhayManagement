@@ -2,7 +2,7 @@
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useAuth } from '../../hooks/useAuth';
 import '../../styles/layout.css';
-import '../../styles/agent.css';
+import '../../styles/agent/index.css';
 import axiosClient from '../../api/axiosClient';
 import {
   FALLBACK_PHOTO,

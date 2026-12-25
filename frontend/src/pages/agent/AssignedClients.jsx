@@ -3,7 +3,7 @@ import { useState, useMemo, useEffect, useCallback } from 'react';
 import axiosClient from '../../api/axiosClient';
 import { extractList } from '../../utils/agentHelpers';
 import '../../styles/layout.css';
-import '../../styles/agent.css';
+import '../../styles/agent/index.css';
 
 const ITEMS_PER_PAGE = 10;
 
