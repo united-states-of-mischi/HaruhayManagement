@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import axiosClient from '../../../api/axiosClient';
 import { getApiError } from '../../../utils/adminHelpers';
+import '../../../styles/admin/index.css';
 
 export default function AdminDangerZone() {
   const [dangerConfirmText, setDangerConfirmText] = useState('');
@@ -34,18 +35,12 @@ export default function AdminDangerZone() {
       <header className="ad-header">
         <div>
           <div className="ad-subtitle">Admin Workspace</div>
-          <h1 className="ad-title" style={{ color: '#b91c1c' }}>
-            Danger Zone — Purge Archive
-          </h1>
+          <h1 className="ad-title danger">Danger Zone — Purge Archive</h1>
         </div>
       </header>
 
-      <section
-        className="ad-section-card"
-        style={{ borderColor: '#fecaca' }}
-        aria-label="Danger Zone"
-      >
-        <p style={{ marginTop: 0, fontSize: 14, color: '#4b5563' }}>
+      <section className="ad-section-card danger" aria-label="Danger Zone">
+        <p className="ad-danger-text">
           This permanently deletes archived records that are no longer referenced. Type{' '}
           <strong>DELETE</strong> to enable purging.
         </p>
@@ -54,8 +49,7 @@ export default function AdminDangerZone() {
           <div className="ad-purge-box">
             <input
               type="text"
-              className="ad-input"
-              style={{ flex: 1, maxWidth: 280 }}
+              className="ad-input ad-purge-input"
               placeholder='Type "DELETE"'
               value={dangerConfirmText}
               onChange={(e) => setDangerConfirmText(e.target.value)}
@@ -72,13 +66,13 @@ export default function AdminDangerZone() {
         </form>
 
         {purgeError && (
-          <div className="ad-banner error" style={{ marginTop: 16 }} role="alert">
+          <div className="ad-banner error ad-mt-16" role="alert">
             {purgeError}
           </div>
         )}
 
         {purgeResult && (
-          <div style={{ marginTop: 16 }}>
+          <div className="ad-mt-16">
             <div className="ad-banner success">
               {purgeResult.message || 'Archive purge complete.'}
             </div>
@@ -95,7 +89,7 @@ export default function AdminDangerZone() {
                     ))}
                   </ul>
                 ) : (
-                  <div style={{ marginTop: 6, color: '#6b7280' }}>None</div>
+                  <div className="ad-summary-empty">None</div>
                 )}
               </div>
 
@@ -113,7 +107,7 @@ export default function AdminDangerZone() {
                     )}
                   </ul>
                 ) : (
-                  <div style={{ marginTop: 6, color: '#6b7280' }}>None</div>
+                  <div className="ad-summary-empty">None</div>
                 )}
               </div>
             </div>

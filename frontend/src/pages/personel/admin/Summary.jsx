@@ -2,6 +2,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import axiosClient from '../../../api/axiosClient';
 import { formatCurrency, extractRows } from '../../../utils/adminHelpers';
+import '../../../styles/admin/index.css';
 
 const ChartIcon = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -88,7 +89,7 @@ function AgentLeaderboard({ rows = [] }) {
 
   return (
     <div className="ad-panel-card">
-      <div className="ad-panel-head" style={{ gap: 8, flexWrap: 'wrap' }}>
+      <div className="ad-panel-head">
         <h3 className="ad-panel-title">Agent Leaderboard</h3>
         <select
           aria-label="Sort agent leaderboard"
@@ -120,11 +121,9 @@ function AgentLeaderboard({ rows = [] }) {
                 return (
                   <tr key={row.agent_id ?? row.id ?? idx}>
                     <td>{idx + 1}</td>
-                    <td style={{ fontWeight: 600 }}>{row.agent_name || row.name}</td>
-                    <td style={{ fontWeight: 600 }}>{salesCount.toLocaleString('en-PH')}</td>
-                    <td style={{ fontWeight: 700, color: '#118249' }}>
-                      {formatCurrency(commission)}
-                    </td>
+                    <td className="ad-cell-semibold">{row.agent_name || row.name}</td>
+                    <td className="ad-cell-semibold">{salesCount.toLocaleString('en-PH')}</td>
+                    <td className="ad-cell-commission">{formatCurrency(commission)}</td>
                   </tr>
                 );
               })}
@@ -190,9 +189,7 @@ function ExpenseBreakdownChart({ expenses = [] }) {
             return (
               <div key={g.category} className="ad-bar-item">
                 <div className="ad-bar-top">
-                  <span className="ad-bar-label" style={{ textTransform: 'capitalize' }}>
-                    {g.category}
-                  </span>
+                  <span className="ad-bar-label capitalize">{g.category}</span>
                   <span className="ad-bar-val">{formatCurrency(g.total)}</span>
                 </div>
                 <div className="ad-bar-track">

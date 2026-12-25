@@ -8,6 +8,7 @@ import {
   normalizeAuditRow,
   getApiError,
 } from '../../../utils/adminHelpers';
+import '../../../styles/admin/index.css';
 
 const PAGE_SIZE = 10;
 
@@ -117,7 +118,7 @@ export default function AuditLogs() {
 
         <div className="ad-audit-toolbar">
           <div className="ad-audit-date-group">
-            <label htmlFor="auditDateSearch" className="ad-form-label" style={{ margin: 0 }}>
+            <label htmlFor="auditDateSearch" className="ad-form-label inline">
               Date:
             </label>
             <input
@@ -131,7 +132,7 @@ export default function AuditLogs() {
               }}
             />
 
-            <label htmlFor="auditActionFilter" className="ad-form-label" style={{ margin: 0 }}>
+            <label htmlFor="auditActionFilter" className="ad-form-label inline">
               Action:
             </label>
             <select
@@ -151,7 +152,7 @@ export default function AuditLogs() {
               ))}
             </select>
 
-            <label htmlFor="auditUserFilter" className="ad-form-label" style={{ margin: 0 }}>
+            <label htmlFor="auditUserFilter" className="ad-form-label inline">
               User:
             </label>
             <select
@@ -215,9 +216,9 @@ export default function AuditLogs() {
               ) : (
                 paginatedAuditLogs.map((log, idx) => (
                   <tr key={log.id ?? idx}>
-                    <td style={{ whiteSpace: 'nowrap' }}>{formatTimestamp(log.timestamp)}</td>
-                    <td style={{ fontWeight: 600 }}>{log.actor}</td>
-                    <td style={{ fontWeight: 600, color: 'var(--primary)' }}>{log.action}</td>
+                    <td className="ad-cell-nowrap">{formatTimestamp(log.timestamp)}</td>
+                    <td className="ad-cell-semibold">{log.actor}</td>
+                    <td className="ad-cell-action">{log.action}</td>
                     <td>{log.target}</td>
                     <td>
                       <button

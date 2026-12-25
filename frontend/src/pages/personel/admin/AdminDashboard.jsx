@@ -9,6 +9,7 @@ import {
   getApiError,
   utf8ByteLength,
 } from '../../../utils/adminHelpers';
+import '../../../styles/admin/index.css';
 
 const PAGE_SIZE = 5;
 
@@ -119,26 +120,13 @@ function PaginationBar({ pagination, onPageChange, label = 'entries' }) {
   };
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '12px',
-        flexWrap: 'wrap',
-        paddingTop: '12px',
-        marginTop: 'auto',
-        borderTop: '1px solid var(--border-color, #e5e7eb)',
-        fontSize: '13px',
-        color: 'var(--text-light)',
-      }}
-    >
+    <div className="ad-pagination-bar">
       <div>
         Showing <strong>{startEntry}</strong>–<strong>{endEntry}</strong> of{' '}
         <strong>{totalItems}</strong> {label}
       </div>
       {totalPages > 1 && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <div className="ad-pagination-controls">
           <button
             type="button"
             className="ad-btn-outline"
@@ -149,7 +137,7 @@ function PaginationBar({ pagination, onPageChange, label = 'entries' }) {
           </button>
           {getPageNumbers().map((p, idx) =>
             p === '...' ? (
-              <span key={`ellipsis-${idx}`} style={{ padding: '0 4px' }}>
+              <span key={`ellipsis-${idx}`} className="ad-pagination-ellipsis">
                 …
               </span>
             ) : (
@@ -479,7 +467,7 @@ export default function AdminDashboard() {
                   return (
                     <tr key={agent.id}>
                       <td>AG-{String(agent.id).padStart(4, '0')}</td>
-                      <td style={{ fontWeight: 600 }}>{agent.name}</td>
+                      <td className="ad-cell-semibold">{agent.name}</td>
                       <td>{agent.contact_no}</td>
                       <td>{agent.address}</td>
                       <td>{agent.status}</td>
@@ -539,34 +527,20 @@ export default function AdminDashboard() {
       </section>
 
       {/* UPCOMING RESERVATION DEADLINES + RECENTLY COMPLETED SALES */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-          gap: '20px',
-          alignItems: 'stretch',
-        }}
-      >
+      <div className="ad-activity-grid">
         {/* UPCOMING RESERVATION DEADLINES */}
         <section
-          className="ad-section-card"
+          className="ad-section-card ad-activity-card"
           aria-label="Upcoming Reservation Deadlines"
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            minHeight: '360px',
-            height: '100%',
-            marginBottom: 0,
-          }}
         >
           <div className="ad-section-header">
             <h2 className="ad-section-title">Upcoming Reservation Deadlines</h2>
-            <Link to={ADMIN_ROUTES.properties} className="ad-btn-outline" style={{ textDecoration: 'none' }}>
+            <Link to={ADMIN_ROUTES.properties} className="ad-btn-outline">
               View Properties
             </Link>
           </div>
 
-          <div className="ad-table-wrap" style={{ flex: 1 }}>
+          <div className="ad-table-wrap grow">
             <table className="ad-table">
               <thead>
                 <tr>
@@ -598,13 +572,11 @@ export default function AdminDashboard() {
                     return (
                       <tr key={resv.id ?? resv.property_id ?? idx}>
                         <td>
-                          <div style={{ fontWeight: 600 }}>
+                          <div className="ad-cell-semibold">
                             {resv.title_no || resv.property_title || propCode}
                           </div>
                           {resv.agent_name && (
-                            <div style={{ fontSize: '12px', color: 'var(--text-light)' }}>
-                              Agent: {resv.agent_name}
-                            </div>
+                            <div className="ad-cell-sub">Agent: {resv.agent_name}</div>
                           )}
                         </td>
                         <td>{resv.client_name || `Client #${resv.client_id}`}</td>
@@ -631,24 +603,17 @@ export default function AdminDashboard() {
 
         {/* RECENTLY COMPLETED SALES */}
         <section
-          className="ad-section-card"
+          className="ad-section-card ad-activity-card"
           aria-label="Recently Completed Sales"
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            minHeight: '360px',
-            height: '100%',
-            marginBottom: 0,
-          }}
         >
           <div className="ad-section-header">
             <h2 className="ad-section-title">Recently Completed Sales</h2>
-            <Link to={ADMIN_ROUTES.sales} className="ad-btn-outline" style={{ textDecoration: 'none' }}>
+            <Link to={ADMIN_ROUTES.sales} className="ad-btn-outline">
               View All Sales
             </Link>
           </div>
 
-          <div className="ad-table-wrap" style={{ flex: 1 }}>
+          <div className="ad-table-wrap grow">
             <table className="ad-table">
               <thead>
                 <tr>
@@ -678,7 +643,7 @@ export default function AdminDashboard() {
                     return (
                       <tr key={idVal}>
                         <td>SL-{String(idVal).padStart(4, '0')}</td>
-                        <td style={{ fontWeight: 600 }}>{sale.client_name || '—'}</td>
+                        <td className="ad-cell-semibold">{sale.client_name || '—'}</td>
                         <td>{sale.property_title || sale.title_no || '—'}</td>
                         <td>{formatDateLabel(sale.sale_date ?? sale.created_at ?? sale.date)}</td>
                         <td>{formatCurrency(sale.sale_price)}</td>
@@ -846,9 +811,7 @@ export default function AdminDashboard() {
               </button>
             </div>
             <div className="ad-modal-body">
-              <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.5, color: 'var(--text-dark)' }}>
-                {confirmModal.message}
-              </p>
+              <p className="ad-modal-text">{confirmModal.message}</p>
             </div>
             <div className="ad-modal-footer">
               <button type="button" className="ad-btn-outline" onClick={() => setConfirmModal(null)}>

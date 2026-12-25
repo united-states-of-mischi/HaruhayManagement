@@ -2,6 +2,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import axiosClient from '../../../api/axiosClient';
 import { ARCHIVE_TABS, extractRows, getApiError } from '../../../utils/adminHelpers';
+import '../../../styles/admin/index.css';
 
 const CloseIcon = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6b7280" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -176,7 +177,7 @@ export default function ArchivedData() {
                   return (
                     <tr key={id}>
                       <td>{id}</td>
-                      <td style={{ fontWeight: 600 }}>{label}</td>
+                      <td className="ad-cell-semibold">{label}</td>
                       <td>
                         <div className="ad-btn-group">
                           <button
@@ -216,9 +217,7 @@ export default function ArchivedData() {
               </button>
             </div>
             <div className="ad-modal-body">
-              <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.5, color: 'var(--text-dark)' }}>
-                {confirmModal.message}
-              </p>
+              <p className="ad-modal-text">{confirmModal.message}</p>
             </div>
             <div className="ad-modal-footer">
               <button type="button" className="ad-btn-outline" onClick={() => setConfirmModal(null)}>
